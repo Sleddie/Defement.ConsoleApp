@@ -1,0 +1,113 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Defement.ConsoleApp
+{
+    /// <summary>Represents a read-only dictionary of procedures.</summary>
+    public class ProcedureDictionary
+        : IReadOnlyDictionary<string, Procedure>, IEnumerable<Procedure>
+    {
+        /// <summary>Initializes a new instance of the <see cref="ProcedureDictionary"/>.</summary>
+        /// <param name="source">The source collection of procedures represented with a enumerable of <see cref="Procedure"/> instances.</param>
+        public ProcedureDictionary(IEnumerable<Procedure> source)
+        {
+            DistinctProcedureDictionary = new Dictionary<uint, Procedure>();
+            ProcedureByAliasDictionary =
+                new Dictionary<string, Procedure>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var procedure in source)
+            {
+                DistinctProcedureDictionary[procedure.Index] = procedure;
+                ProcedureByAliasDictionary[procedure.Name] = procedure;
+
+                foreach (var alias in procedure.Aliases)
+                {
+                    ProcedureByAliasDictionary[alias] = procedure;
+                }
+            }
+        }
+
+        /// <summary>The distinct procedures dictionary.</summary>
+        private Dictionary<uint, Procedure> DistinctProcedureDictionary { get; }
+
+        /// <summary>The procedures dictionary for each name or alias.</summary>
+        private Dictionary<string, Procedure> ProcedureByAliasDictionary { get; }
+
+        /// <summary>Gets the procedure associated with the specified name or alias.</summary>
+        /// <param name="key">The name or alias of the procedure to get.</param>
+        /// <returns>The <see cref="Procedure"/> instance associated with the specified name or alias.</returns>
+        public Procedure this[string key] => ProcedureByAliasDictionary[key];
+
+        /// <summary>Gets the collection of the procedures names and aliases in the dictionary.</summary>
+        public IEnumerable<string> Keys => ProcedureByAliasDictionary.Keys;
+
+        /// <summary>Gets the collection of distinct procedures in the dictionary.</summary>
+        public IEnumerable<Procedure> Values => DistinctProcedureDictionary.Values;
+
+        /// <summary>Gets the number of distinct procedures in the dictionary.</summary>
+        public int Count => DistinctProcedureDictionary.Count;
+
+        /// <summary>Returns a string that represents the procedures dictionary.</summary>
+        /// <returns>A string that represents the procedures dictionary.</returns>
+        public override string ToString() => ToString(false);
+
+        /// <summary>Returns a string that represents the procedures dictionary.</summary>
+        /// <param name="includeAliases">A value indicating whether to include aliases in the string representation.</param>
+        /// <returns>A string that represents the procedures dictionary.</returns>
+        public string ToString(bool includeAliases) =>
+            ToString(includeAliases, Environment.NewLine);
+
+        /// <summary>Returns a string that represents the procedures dictionary.</summary>
+        /// <param name="includeAliases">A value indicating whether to include aliases in the string representation.</param>
+        /// <param name="separator">The string to use as a separator between procedure representations.</param>
+        /// <returns>A string that represents the procedures dictionary.</returns>
+        public string ToString(bool includeAliases, string separator) =>
+            string.Join(
+                separator,
+                DistinctProcedureDictionary.Values
+                    .Where(p => !p.IsHidden)
+                    .Select(p => p.ToString(includeAliases)));
+
+        /// <summary>Determines whether the dictionary contains a procedure with the specified name or alias.</summary>
+        /// <param name="key">The name or alias of the procedure to check.</param>
+        /// <returns><c>true</c> if the dictionary contains a procedure with the specified name or alias; otherwise, <c>false</c>.</returns>
+        public bool ContainsKey(string key) =>
+            ProcedureByAliasDictionary.ContainsKey(key);
+
+        /// <summary>Determines whether the dictionary contains a procedure with the specified index.</summary>
+        /// <param name="index">The index of the procedure to check.</param>
+        /// <returns><c>true</c> if the dictionary contains a procedure with the specified index; otherwise, <c>false</c>.</returns>
+        public bool ContainsIndex(uint index) =>
+            DistinctProcedureDictionary.ContainsKey(index);
+
+        /// <summary>Attempts to get the procedure associated with the specified name or alias.</summary>
+        /// <param name="key">The name or alias of the procedure to get.</param>
+        /// <param name="value">The target procedure, if the name or alias is found; otherwise, <c>null</c>.</param>
+        /// <returns><c>true</c> if the dictionary contains a procedure with the specified name or alias; otherwise, <c>false</c>.</returns>
+        public bool TryGetValue(string key, out Procedure value) =>
+            ProcedureByAliasDictionary.TryGetValue(key, out value);
+
+        /// <summary>Attempts to get the procedure associated with the specified index.</summary>
+        /// <param name="index">The index of the procedure to get.</param>
+        /// <param name="value">The target procedure, if the index is found; otherwise, <c>null</c>.</param>
+        /// <returns><c>true</c> if the dictionary contains a procedure with the specified index; otherwise, <c>false</c>.</returns>
+        public bool TryGetValue(uint index, out Procedure value) =>
+            DistinctProcedureDictionary.TryGetValue(index, out value);
+
+        /// <summary>Returns an enumerator that iterates through the collection of distinct procedures.</summary>
+        /// <returns>An enumerator that can be used to iterate through the collection.</returns>
+        public IEnumerator<Procedure> GetEnumerator() =>
+            DistinctProcedureDictionary.Values.GetEnumerator();
+
+        /// <summary>Returns an enumerator that iterates through the collection of pairs of names (or aliases) and procedures.</summary>
+        /// <returns>An enumerator that can be used to iterate through the collection.</returns>
+        IEnumerator<KeyValuePair<string, Procedure>> IEnumerable<KeyValuePair<string, Procedure>>.GetEnumerator() =>
+            ProcedureByAliasDictionary.GetEnumerator();
+
+        /// <summary>Returns an enumerator that iterates through the collection of pairs of names and procedures.</summary>
+        /// <returns>An enumerator that can be used to iterate through the collection.</returns>
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+    }
+}
