@@ -67,23 +67,62 @@ namespace Defement.ConsoleApp
         {
             var procedures = new List<Procedure>
             {
+                InitializeHelpProcedure(),
                 InitializeExitProcedure()
             };
             return new ProcedureDictionary(procedures);
         }
 
+        public Procedure InitializeHelpProcedure() =>
+#if NET5_0_OR_GREATER
+            new()
+            {
+                Name = "Help",
+                Index = 1,
+                Action = Help,
+                Aliases = new[] { "?", "manual" }
+            };
+#else
+            new Procedure("Help", 1, Help, false, "?", "manual");
+#endif
+
         public Procedure InitializeExitProcedure() =>
 #if NET5_0_OR_GREATER
-                new()
-                {
-                    Name = "Exit",
-                    Index = 90,
-                    Action = Exit,
-                    Aliases = new[] { "end" }
-                };
+            new()
+            {
+                Name = "Exit",
+                Index = 90,
+                Action = Exit,
+                Aliases = new[] { "end" }
+            };
 #else
-                new Procedure("Exit", 90, Exit, false, "end");
+            new Procedure("Exit", 90, Exit, false, "end");
 #endif
+
+        private void Help()
+        {
+            Console.WriteLine("\tPROCEDURES HANDBOOK");
+
+            if (!(ControlProcedures is null))
+            {
+                Console.WriteLine("System procedures:");
+
+                foreach (Procedure procedure in ControlProcedures)
+                {
+                    Console.WriteLine($"-{procedure.ToString(true)}");
+                }
+            }
+
+            if (!(Procedures is null))
+            {
+                Console.WriteLine("Standard procedures:");
+
+                foreach (Procedure procedure in Procedures)
+                {
+                    Console.WriteLine(procedure.ToString(true));
+                }
+            }
+        }
 
         private void Exit()
         {
