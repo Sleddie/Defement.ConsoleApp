@@ -5,11 +5,11 @@ using System.Collections.Generic;
 namespace Defement.ConsoleApp
 {
     /// <summary>Represents a console application menu.</summary>
-    public class Menu : IConsoleAppShell
+    public class MenuShell : TerminalShell
     {
-        /// <summary>Initializes a new instance of the <see cref="Menu"/> shell.</summary>
+        /// <summary>Initializes a new instance of the <see cref="MenuShell"/> shell.</summary>
         /// <param name="procedures">The procedures dictionary.</param>
-        public Menu(ProcedureDictionary procedures)
+        public MenuShell(ProcedureDictionary procedures)
         {
             Procedures = procedures;
             ControlProcedures = GetControlProcedures();
@@ -17,7 +17,7 @@ namespace Defement.ConsoleApp
         }
 
         /// <inheritdoc/>
-        public string TypeName => nameof(Menu);
+        public string TypeName => nameof(MenuShell);
 
         /// <inheritdoc/>
         public ProcedureDictionary Procedures { get; }
@@ -105,7 +105,7 @@ namespace Defement.ConsoleApp
             new Procedure("Exit", 90, Exit, new[] { "end" });
 #endif
 
-        private void Help()
+        private void Help(string[] args)
         {
             Console.WriteLine("\tPROCEDURES HANDBOOK");
 
@@ -130,7 +130,7 @@ namespace Defement.ConsoleApp
             }
         }
 
-        private void Exit()
+        private void Exit(string[] args)
         {
             IsRunning = false;
             Console.WriteLine("Exiting the menu...");

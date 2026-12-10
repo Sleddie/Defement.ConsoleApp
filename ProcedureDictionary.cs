@@ -55,19 +55,21 @@ namespace Defement.ConsoleApp
 
         /// <summary>Returns a string that represents the procedures dictionary.</summary>
         /// <param name="includeAliases">A value indicating whether to include aliases in the string representation.</param>
+        /// <param name="showHidden">A value indicating whether to include hidden procedures in the string representation.</param>
         /// <returns>A string that represents the procedures dictionary.</returns>
-        public string ToString(bool includeAliases) =>
-            ToString(includeAliases, Environment.NewLine);
+        public string ToString(bool includeAliases, bool showHidden = false) =>
+            ToString(includeAliases, showHidden, Environment.NewLine);
 
         /// <summary>Returns a string that represents the procedures dictionary.</summary>
         /// <param name="includeAliases">A value indicating whether to include aliases in the string representation.</param>
-        /// <param name="separator">The string to use as a separator between procedure representations.</param>
+        /// <param name="showHidden">A value indicating whether to include hidden procedures in the string representation.</param>
+        /// <param name="separator">A string to use as a separator between procedure representations.</param>
         /// <returns>A string that represents the procedures dictionary.</returns>
-        public string ToString(bool includeAliases, string separator) =>
+        public string ToString(bool includeAliases, bool showHidden, string separator) =>
             string.Join(
                 separator,
                 DistinctProcedureDictionary.Values
-                    .Where(p => !p.IsHidden)
+                    .Where(p => showHidden || !p.IsHidden)
                     .Select(p => p.ToString(includeAliases)));
 
         /// <summary>Determines whether the dictionary contains a procedure with the specified name or alias.</summary>

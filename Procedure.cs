@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Defement.ConsoleApp
 {
@@ -15,8 +16,10 @@ namespace Defement.ConsoleApp
         /// <param name="name">The name of the procedure.</param>
         /// <param name="index">The index of the procedure.</param>
         /// <param name="action">The action executed by the procedure.</param>
-        /// <param name="isHidden">A value indicating whether the procedure is hidden.</param>
         /// <param name="aliases">The aliases for the procedure.</param>
+        /// <param name="description">The short description of the procedure.</param>
+        /// <param name="manual">The full text of the procedure's manual.</param>
+        /// <param name="isHidden">A value indicating whether the procedure is hidden.</param>
 #if NET5_0_OR_GREATER
         [Obsolete("This constructor is obsolete. Use the constructor without parameters instead.")]
 #endif
@@ -24,7 +27,7 @@ namespace Defement.ConsoleApp
             string name,
             uint index,
             Action<string[]> action,
-            string[] aliases,
+            string[] aliases = null,
             string description = "",
             string manual = "",
             bool isHidden = false)
@@ -35,7 +38,7 @@ namespace Defement.ConsoleApp
             Name = name;
             Index = index;
             Action = action;
-            Aliases = aliases.ToArray();
+            Aliases = aliases?.ToArray() ?? new string[0];
             Description = description ?? "";
             Manual = manual ?? "";
             IsHidden = isHidden;
@@ -97,21 +100,21 @@ namespace Defement.ConsoleApp
 #endif
         }
 
-        /// <summary>Gets a short description of the procedure.</summary>
+        /// <summary>Gets the short description of the procedure.</summary>
         public string Description { get; }
 
-        /// <summary>Gets a full manual for the procedure.</summary>
+        /// <summary>Gets the full text of the procedure's manual.</summary>
         public string Manual { get; }
 
         /// <summary>Gets a value indicating whether the procedure is hidden.</summary>
         public bool IsHidden { get; }
 
         /// <summary>Returns a string that represents the current procedure.</summary>
-        /// <returns>The name of the current procedure.</returns>
+        /// <returns>The string that represents the current procedure.</returns>
         public override string ToString() => ToString(false);
 
         /// <summary>Returns a string that represents the current procedure.</summary>
-        /// <returns>The name of the current procedure.</returns>
+        /// <returns>The string that represents the current procedure.</returns>
         public string ToString(bool includeAliases)
         {
             string displayString = $"{Index}. {Name}";
