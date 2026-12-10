@@ -20,15 +20,24 @@ namespace Defement.ConsoleApp
 #if NET5_0_OR_GREATER
         [Obsolete("This constructor is obsolete. Use the constructor without parameters instead.")]
 #endif
-        public Procedure(string name, uint index, Action action, bool isHidden = false, params string[] aliases)
+        public Procedure(
+            string name,
+            uint index,
+            Action<string[]> action,
+            string[] aliases,
+            string description = "",
+            string manual = "",
+            bool isHidden = false)
 #if NET5_0_OR_GREATER
             : this()
 #endif
         {
             Name = name;
             Index = index;
-            Aliases = aliases;
             Action = action;
+            Aliases = aliases.ToArray();
+            Description = description ?? "";
+            Manual = manual ?? "";
             IsHidden = isHidden;
         }
 
@@ -60,6 +69,20 @@ namespace Defement.ConsoleApp
 #endif
         }
 
+        /// <summary>Gets the action to execute.</summary>
+#if NET7_0_OR_GREATER
+        public required
+#else
+        public
+#endif
+            Action<string[]> Action
+        {
+            get;
+#if NET5_0_OR_GREATER
+            init;
+#endif
+        }
+
         /// <summary>Gets the aliases for the procedure.</summary>
 #if NET7_0_OR_GREATER
         public required
@@ -74,19 +97,11 @@ namespace Defement.ConsoleApp
 #endif
         }
 
-        /// <summary>Gets the action to execute.</summary>
-#if NET7_0_OR_GREATER
-        public required
-#else
-        public
-#endif
-            Action Action
-        {
-            get;
-#if NET5_0_OR_GREATER
-            init;
-#endif
-        }
+        /// <summary>Gets a short description of the procedure.</summary>
+        public string Description { get; }
+
+        /// <summary>Gets a full manual for the procedure.</summary>
+        public string Manual { get; }
 
         /// <summary>Gets a value indicating whether the procedure is hidden.</summary>
         public bool IsHidden { get; }
@@ -110,7 +125,7 @@ namespace Defement.ConsoleApp
         }
 
         /// <summary>Executes the action associated with the procedure.</summary>
-        public void Execute() => Action();
+        public void Execute(params string[] args) => Action(args);
 
         /// <summary>Checks if the provided key matches the procedure's name or any of its aliases.</summary>
         /// <param name="key">The key to check.</param>
