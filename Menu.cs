@@ -63,6 +63,12 @@ namespace Defement.ConsoleApp
             IsRunning = false;
         }
 
+        private string GetCommandName(string input, out string[] args)
+        {
+            input = input.Trim();
+            throw new NotImplementedException();
+        }
+
         private ProcedureDictionary GetControlProcedures()
         {
             var procedures = new List<Procedure>
@@ -83,7 +89,7 @@ namespace Defement.ConsoleApp
                 Aliases = new[] { "?", "manual" }
             };
 #else
-            new Procedure("Help", 1, Help, false, "?", "manual");
+            new Procedure("Help", 1, Help, new[] { "?", "manual" });
 #endif
 
         public Procedure InitializeExitProcedure() =>
@@ -96,7 +102,7 @@ namespace Defement.ConsoleApp
                 Aliases = new[] { "end" }
             };
 #else
-            new Procedure("Exit", 90, Exit, false, "end");
+            new Procedure("Exit", 90, Exit, new[] { "end" });
 #endif
 
         private void Help()
