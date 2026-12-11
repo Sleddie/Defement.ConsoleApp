@@ -1,12 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Defement.ConsoleApp
 {
-    /// <summary>Represents a procedure with a name, aliases, and an action to execute.</summary>
-    public class Procedure
+    /// <summary>Represents a procedure that processes command-line arguments.</summary>
+    /// <param name="args">The arguments for the procedure.</param>
+    public delegate void ProcedureAction(string[] args);
+
+    /// <summary>Represents a procedure information with a name, aliases, and an action to execute.</summary>
+    public partial class Procedure
     {
+        /// <summary>The name of the procedure.</summary>
+        protected readonly string _name;
+        /// <summary>The optional index of the procedure.</summary>
+        protected readonly int? _index;
+        /// <summary>The aliases for the procedure.</summary>
+        protected readonly string[] _aliases;
+
 #if NET5_0_OR_GREATER
         /// <summary>Initializes a new instance of the <see cref="Procedure"/>.</summary>
         public Procedure() { }
@@ -25,8 +35,8 @@ namespace Defement.ConsoleApp
 #endif
         public Procedure(
             string name,
-            uint index,
-            Action<string[]> action,
+            ProcedureAction action,
+            int? index = null,
             string[] aliases = null,
             string description = "",
             string manual = "",
@@ -35,50 +45,53 @@ namespace Defement.ConsoleApp
             : this()
 #endif
         {
+#if NET5_0_OR_GREATER
             Name = name;
             Index = index;
+            Aliases = aliases;
+#else
+            _name = CheckedName(name);
+            _index = CheckedIndex(index);
+            _aliases = CheckedAliases(aliases);
+#endif
             Action = action;
-            Aliases = aliases?.ToArray() ?? new string[0];
             Description = description ?? "";
             Manual = manual ?? "";
             IsHidden = isHidden;
         }
 
         /// <summary>Gets the name of the procedure.</summary>
-#if NET7_0_OR_GREATER
-        public required
-#else
         public
+#if NET7_0_OR_GREATER
+            required
 #endif
             string Name
         {
-            get;
+            get => _name;
 #if NET5_0_OR_GREATER
-            init;
+            init => _name = value;
 #endif
         }
 
-        /// <summary>Gets the non-negative index of the procedure.</summary>
-#if NET7_0_OR_GREATER
-        public required
-#else
+        /// <summary>Gets the optional index of the procedure.</summary>
         public
+#if NET7_0_OR_GREATER
+            required
 #endif
-            uint Index
+            int? Index
         {
-            get;
+            get => _index;
 #if NET5_0_OR_GREATER
-            init;
+            init => _index = CheckedIndex(value);
 #endif
         }
 
         /// <summary>Gets the action to execute.</summary>
-#if NET7_0_OR_GREATER
-        public required
-#else
         public
+#if NET7_0_OR_GREATER
+            required
 #endif
-            Action<string[]> Action
+            ProcedureAction Action
         {
             get;
 #if NET5_0_OR_GREATER
@@ -87,16 +100,15 @@ namespace Defement.ConsoleApp
         }
 
         /// <summary>Gets the aliases for the procedure.</summary>
-#if NET7_0_OR_GREATER
-        public required
-#else
         public
+#if NET7_0_OR_GREATER
+            required
 #endif
             IEnumerable<string> Aliases
         {
-            get;
+            get => _aliases;
 #if NET5_0_OR_GREATER
-            init;
+            init => _aliases = value;
 #endif
         }
 

@@ -13,13 +13,22 @@ namespace Defement.ConsoleApp
         /// <param name="source">The source collection of procedures represented with a enumerable of <see cref="Procedure"/> instances.</param>
         public ProcedureDictionary(IEnumerable<Procedure> source)
         {
-            DistinctProcedureDictionary = new Dictionary<uint, Procedure>();
+            DistinctProcedureDictionary = new Dictionary<int, Procedure>();
             ProcedureByAliasDictionary =
                 new Dictionary<string, Procedure>(StringComparer.OrdinalIgnoreCase);
 
+            if (source is null || !source.Any())
+            {
+                return;
+            }
+
             foreach (var procedure in source)
             {
-                DistinctProcedureDictionary[procedure.Index] = procedure;
+                if (!(procedure.Index is null))
+                {
+                    DistinctProcedureDictionary[procedure.Index.Value] = procedure;
+                }
+
                 ProcedureByAliasDictionary[procedure.Name] = procedure;
 
                 foreach (var alias in procedure.Aliases)
@@ -30,7 +39,7 @@ namespace Defement.ConsoleApp
         }
 
         /// <summary>The distinct procedures dictionary.</summary>
-        private Dictionary<uint, Procedure> DistinctProcedureDictionary { get; }
+        private Dictionary<int, Procedure> DistinctProcedureDictionary { get; }
 
         /// <summary>The procedures dictionary for each name or alias.</summary>
         private Dictionary<string, Procedure> ProcedureByAliasDictionary { get; }
@@ -81,7 +90,7 @@ namespace Defement.ConsoleApp
         /// <summary>Determines whether the dictionary contains a procedure with the specified index.</summary>
         /// <param name="index">The index of the procedure to check.</param>
         /// <returns><c>true</c> if the dictionary contains a procedure with the specified index; otherwise, <c>false</c>.</returns>
-        public bool ContainsIndex(uint index) =>
+        public bool ContainsIndex(int index) =>
             DistinctProcedureDictionary.ContainsKey(index);
 
         /// <summary>Attempts to get the procedure associated with the specified name or alias.</summary>
@@ -95,7 +104,7 @@ namespace Defement.ConsoleApp
         /// <param name="index">The index of the procedure to get.</param>
         /// <param name="value">The target procedure, if the index is found; otherwise, <c>null</c>.</param>
         /// <returns><c>true</c> if the dictionary contains a procedure with the specified index; otherwise, <c>false</c>.</returns>
-        public bool TryGetValue(uint index, out Procedure value) =>
+        public bool TryGetValue(int index, out Procedure value) =>
             DistinctProcedureDictionary.TryGetValue(index, out value);
 
         /// <summary>Returns an enumerator that iterates through the collection of distinct procedures.</summary>
