@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Command
 {
     /// <summary>Represents a read-only dictionary of procedures.</summary>
     public class ProcedureDictionary

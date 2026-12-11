@@ -11,11 +11,11 @@ namespace Defement.ConsoleApp
     public partial class Procedure
     {
         /// <summary>The name of the procedure.</summary>
-        protected readonly string _name;
+        private protected string _name;
         /// <summary>The optional index of the procedure.</summary>
-        protected readonly int? _index;
+        private protected int? _index;
         /// <summary>The aliases for the procedure.</summary>
-        protected readonly string[] _aliases;
+        private protected string[] _aliases;
 
 #if NET5_0_OR_GREATER
         /// <summary>Initializes a new instance of the <see cref="Procedure"/>.</summary>
