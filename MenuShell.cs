@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 
 namespace Defement.ConsoleApp
@@ -8,132 +7,56 @@ namespace Defement.ConsoleApp
     public class MenuShell : TerminalShell
     {
         /// <summary>Initializes a new instance of the <see cref="MenuShell"/> shell.</summary>
-        /// <param name="procedures">The procedures dictionary.</param>
-        public MenuShell(ProcedureDictionary procedures)
+        /// <param name="procedures">The procedures enumeration.</param>
+        public MenuShell(IEnumerable<Procedure> procedures)
+            : base(procedures) { }
+
+        /// <inheritdoc/>
+        public override string TypeName => nameof(MenuShell).Replace("Shell", "");
+
+        /// <summary>Gets or sets a value indicating whether to show the menu options.</summary>
+        private bool ToShowMenu { get; set; } = true;
+
+        /// <inheritdoc/>
+        public override void Run(string[] args)
         {
-            Procedures = procedures;
-            ControlProcedures = GetControlProcedures();
-            IsRunning = false;
-        }
+            base.Run(args);
 
-        /// <inheritdoc/>
-        public string TypeName => nameof(MenuShell);
-
-        /// <inheritdoc/>
-        public ProcedureDictionary Procedures { get; }
-
-        private ProcedureDictionary ControlProcedures { get; }
-
-        /// <inheritdoc/>
-        public bool IsRunning { get; private set; }
-
-        /// <inheritdoc/>
-        public void Run()
-        {
-            IsRunning = true;
-
-            while (IsRunning)
+            if (args is null || args.Length == 0)
             {
-                Console.WriteLine("Procedures menu:");
-                Procedures?.ToString();
-                Console.WriteLine();
-                Console.Write($"Enter the procedure to execute (index, name or alias){Environment.NewLine}>");
-                string input = Console.ReadLine();
+                while (IsRunning)
+                {
+                    if (ToShowMenu)
+                    {
+                        Console.WriteLine("Options:");
+                        Procedures?.ToString();
+                        Console.WriteLine();
+                        ToShowMenu = false;
+                    }
 
-                if (ControlProcedures.TryGetValue(input, out var controlProcedure)
-                    || int.TryParse(input, out int controlProcIndex) && controlProcIndex < 0
-                    && uint.TryParse((-controlProcIndex).ToString(), out uint controlProcAbsIndex)
-                    && ControlProcedures.TryGetValue(controlProcAbsIndex, out controlProcedure))
-                {
-                    controlProcedure.Execute();
-                }
-                else if (!(Procedures is null)
-                    && (Procedures.TryGetValue(input, out var selectedProcedure)
-                    || uint.TryParse(input, out uint index)
-                    && Procedures.TryGetValue(index, out selectedProcedure)))
-                {
-                    selectedProcedure.Execute();
-                }
-                else
-                {
-                    Console.WriteLine($"Procedure '{input}' not found.");
+                    Console.Write($"Enter the procedure to execute (index, name or alias){Environment.NewLine}>");
+                    string input = Console.ReadLine();
+
+                    if (StandardCommands.TryGetValue(input, out var systemCommand)
+                        || int.TryParse(input, out int systemCmdIndex) && systemCmdIndex < 0
+                        && StandardCommands.TryGetValue(systemCmdIndex, out systemCommand))
+                    {
+                        systemCommand.Execute();
+                    }
+                    else if (!(Procedures is null)
+                        && (Procedures.TryGetValue(input, out var selectedProcedure)
+                        || int.TryParse(input, out int index)
+                        && Procedures.TryGetValue(index, out selectedProcedure)))
+                    {
+                        selectedProcedure.Execute();
+                    }
+                    else
+                    {
+                        ToShowMenu = true;
+                        Console.WriteLine($"The procedure '{input}' is not found.{Environment.NewLine}");
+                    }
                 }
             }
-
-            IsRunning = false;
-        }
-
-        private string GetCommandName(string input, out string[] args)
-        {
-            input = input.Trim();
-            throw new NotImplementedException();
-        }
-
-        private ProcedureDictionary GetControlProcedures()
-        {
-            var procedures = new List<Procedure>
-            {
-                InitializeHelpProcedure(),
-                InitializeExitProcedure()
-            };
-            return new ProcedureDictionary(procedures);
-        }
-
-        public Procedure InitializeHelpProcedure() =>
-#if NET5_0_OR_GREATER
-            new()
-            {
-                Name = "Help",
-                Index = 1,
-                Action = Help,
-                Aliases = new[] { "?", "manual" }
-            };
-#else
-            new Procedure("Help", 1, Help, new[] { "?", "manual" });
-#endif
-
-        public Procedure InitializeExitProcedure() =>
-#if NET5_0_OR_GREATER
-            new()
-            {
-                Name = "Exit",
-                Index = 90,
-                Action = Exit,
-                Aliases = new[] { "end" }
-            };
-#else
-            new Procedure("Exit", 90, Exit, new[] { "end" });
-#endif
-
-        private void Help(string[] args)
-        {
-            Console.WriteLine("\tPROCEDURES HANDBOOK");
-
-            if (!(ControlProcedures is null))
-            {
-                Console.WriteLine("System procedures:");
-
-                foreach (Procedure procedure in ControlProcedures)
-                {
-                    Console.WriteLine($"-{procedure.ToString(true)}");
-                }
-            }
-
-            if (!(Procedures is null))
-            {
-                Console.WriteLine("Standard procedures:");
-
-                foreach (Procedure procedure in Procedures)
-                {
-                    Console.WriteLine(procedure.ToString(true));
-                }
-            }
-        }
-
-        private void Exit(string[] args)
-        {
-            IsRunning = false;
-            Console.WriteLine("Exiting the menu...");
         }
     }
 }

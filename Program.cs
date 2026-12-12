@@ -9,8 +9,7 @@ namespace Defement.ConsoleApp
         /// <param name="args">Program launch arguments.</param>
         public static void Main(string[] args)
         {
-            new MenuShell(null).Run();
-            Console.ReadKey();
+            new MenuShell(null).Run(null);
         }
     }
 }
