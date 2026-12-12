@@ -14,6 +14,8 @@ namespace Defement.ConsoleApp
         private protected string _name;
         /// <summary>The optional index of the procedure.</summary>
         private protected int? _index;
+        /// <summary>The procedure action.</summary>
+        private protected ProcedureAction _action;
         /// <summary>The aliases for the procedure.</summary>
         private protected string[] _aliases;
 
@@ -48,13 +50,14 @@ namespace Defement.ConsoleApp
 #if NET5_0_OR_GREATER
             Name = name;
             Index = index;
+            Action = action;
             Aliases = aliases;
 #else
             _name = CheckedName(name);
             _index = CheckedIndex(index);
+            _action = CheckedAction(action);
             _aliases = CheckedAliases(aliases);
 #endif
-            Action = action;
             Description = description ?? "";
             Manual = manual ?? "";
             IsHidden = isHidden;
@@ -69,7 +72,7 @@ namespace Defement.ConsoleApp
         {
             get => _name;
 #if NET5_0_OR_GREATER
-            init => _name = value;
+            init => _name = CheckedName(value);
 #endif
         }
 
@@ -93,9 +96,9 @@ namespace Defement.ConsoleApp
 #endif
             ProcedureAction Action
         {
-            get;
+            get => _action;
 #if NET5_0_OR_GREATER
-            init;
+            init => _action = CheckedAction(value);
 #endif
         }
 
@@ -108,7 +111,7 @@ namespace Defement.ConsoleApp
         {
             get => _aliases;
 #if NET5_0_OR_GREATER
-            init => _aliases = value;
+            init => _aliases = CheckedAliases(value);
 #endif
         }
 

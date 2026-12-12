@@ -2,6 +2,7 @@
 
 namespace Defement.ConsoleApp.Command
 {
+    /// <summary>Represents a standard command.</summary>
     internal class SystemProcedure : Procedure
     {
 #if NET5_0_OR_GREATER
@@ -22,8 +23,8 @@ namespace Defement.ConsoleApp.Command
 #endif
         public SystemProcedure(
             string name,
-            ProcedureAction action,
             int index,
+            ProcedureAction action,
             string[] aliases = null,
             string description = "",
             string manual = "",

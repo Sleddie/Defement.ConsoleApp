@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
@@ -14,11 +15,11 @@ namespace Defement.ConsoleApp
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException("The procedure name cannot be null or whitespace.", nameof(name));
+                throw new ArgumentNullException(nameof(Name), "The procedure name cannot be null or whitespace.");
             }
             else if (!Regex.IsMatch(name, @"\A[a-zA-Zа-яА-ЯёЁ0-9_?!*\-]+\z"))
             {
-                throw new ArgumentException("Invalid character in the procedure name.", nameof(name));
+                throw new ArgumentException("Invalid character in the procedure name.", nameof(Name));
             }
 
             return name;
@@ -33,18 +34,28 @@ namespace Defement.ConsoleApp
             if (!(index is null) && index <= 0)
             {
                 throw new ArgumentOutOfRangeException(
-                    nameof(index),
+                    nameof(Index),
                     "Index must be a positive integer! Negative indices are reserved.");
             }
 
             return index;
         }
 
+        protected static ProcedureAction CheckedAction(ProcedureAction action)
+        {
+            if (action is null)
+            {
+                throw new ArgumentNullException(nameof(Action), "The procedure action cannot be null.");
+            }
+
+            return action;
+        }
+
         /// <summary>Returns the validated aliases or throws an exception.</summary>
         /// <param name="aliases">The aliases array to validate.</param>
         /// <returns>A copy of the array of the validated aliases, or an empty array if null.</returns>
         /// <exception cref="ArgumentException">Thrown when at least one alias is null or whitespace or contains invalid characters.</exception>
-        protected static string[] CheckedAliases(string[] aliases)
+        protected static string[] CheckedAliases(IEnumerable<string> aliases)
         {
             if (aliases is null)
             {
@@ -55,11 +66,11 @@ namespace Defement.ConsoleApp
             {
                 if (string.IsNullOrWhiteSpace(alias))
                 {
-                    throw new ArgumentException("The procedure alias cannot be null or whitespace.", nameof(aliases));
+                    throw new ArgumentNullException(nameof(Aliases), "The procedure alias cannot be null or whitespace.");
                 }
                 else if (!Regex.IsMatch(alias, @"\A[a-zA-Zа-яА-ЯёЁ0-9_?!*+@$%&\-\#]+\z"))
                 {
-                    throw new ArgumentException("Invalid character in one of the procedure aliases.", nameof(aliases));
+                    throw new ArgumentException("Invalid character in one of the procedure aliases.", nameof(Aliases));
                 }
             }
 
