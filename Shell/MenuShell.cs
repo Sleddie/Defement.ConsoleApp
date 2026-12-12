@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Shell
 {
     /// <summary>Represents a console application menu.</summary>
     public class MenuShell : TerminalShell

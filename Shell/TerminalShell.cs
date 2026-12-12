@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Shell
 {
     /// <summary>Represents a terminal (command-line) shell for console applications.</summary>
     public class TerminalShell : ConsoleAppShell

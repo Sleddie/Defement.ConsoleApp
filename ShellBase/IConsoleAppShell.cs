@@ -1,6 +1,6 @@
 ﻿using Defement.ConsoleApp.Command;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Shell
 {
     /// <summary>Represents a console application shell interface.</summary>
     public interface IConsoleAppShell

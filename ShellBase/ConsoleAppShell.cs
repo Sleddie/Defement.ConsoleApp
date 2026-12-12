@@ -1,4 +1,5 @@
 ﻿using Defement.ConsoleApp.Command;
+using Defement.ConsoleApp.Shell;
 using System;
 using System.Collections.Generic;
 
@@ -7,19 +8,22 @@ namespace Defement.ConsoleApp
     /// <summary>Represents a default implementation of a console application shell.</summary>
     public abstract partial class ConsoleAppShell : IConsoleAppShell
     {
+        private ProcedureEditableDictionary _standardCommands;
+
         /// <summary>Initializes a new instance of the <see cref="ConsoleAppShell"/>.</summary>
         /// <param name="procedures">The procedures enumeration.</param>
         public ConsoleAppShell(IEnumerable<Procedure> procedures)
         {
-            StandardCommands = GetStandardCommands();
             Procedures = new ProcedureDictionary(procedures);
+            InitializeStandardCommands();
+            _standardCommands.Add(InitializeHelpProcedure());
         }
 
         /// <inheritdoc/>
         public abstract string TypeName { get; }
 
         /// <inheritdoc/>
-        public virtual ProcedureDictionary StandardCommands { get; }
+        public virtual ProcedureDictionary StandardCommands => _standardCommands?.AsReadOnly;
 
         /// <inheritdoc/>
         public virtual ProcedureDictionary Procedures { get; }

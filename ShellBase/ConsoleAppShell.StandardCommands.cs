@@ -1,5 +1,4 @@
 ﻿using Defement.ConsoleApp.Command;
-using System;
 using System.Collections.Generic;
 
 namespace Defement.ConsoleApp
@@ -7,15 +6,15 @@ namespace Defement.ConsoleApp
     public abstract partial class ConsoleAppShell
     {
         /// <summary>Gets the standard commands dictionary.</summary>
-        protected virtual ProcedureDictionary GetStandardCommands()
+        protected virtual ProcedureDictionary InitializeStandardCommands()
         {
             var commands = new List<Procedure>()
             {
                 InitializeRunProcedure(),
-                InitializeStopProcedure(),
-                InitializeHelpProcedure()
+                InitializeStopProcedure()
             };
-            return new ProcedureDictionary(commands);
+            _standardCommands = new ProcedureEditableDictionary(commands);
+            return _standardCommands.AsReadOnly;
         }
 
         /// <summary>Initializes the shell running procedure info instance.</summary>
