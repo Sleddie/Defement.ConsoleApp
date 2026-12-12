@@ -24,17 +24,7 @@ namespace Defement.ConsoleApp.Command
 
             foreach (var procedure in source)
             {
-                if (!(procedure.Index is null))
-                {
-                    DistinctProcedureDictionary[procedure.Index.Value] = procedure;
-                }
-
-                ProcedureByAliasDictionary[procedure.Name] = procedure;
-
-                foreach (var alias in procedure.Aliases)
-                {
-                    ProcedureByAliasDictionary[alias] = procedure;
-                }
+                AddProcedure(procedure);
             }
         }
 
@@ -150,6 +140,23 @@ namespace Defement.ConsoleApp.Command
         /// <summary>Returns an enumerator that iterates through the collection of pairs of names and procedures.</summary>
         /// <returns>An enumerator that can be used to iterate through the collection.</returns>
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+        /// <summary>Adds a procedure to the dictionary.</summary>
+        /// <param name="procedure">The procedure to add.</param>
+        private protected void AddProcedure(Procedure procedure)
+        {
+            if (!(procedure.Index is null))
+            {
+                DistinctProcedureDictionary[procedure.Index.Value] = procedure;
+            }
+
+            ProcedureByAliasDictionary[procedure.Name] = procedure;
+
+            foreach (var alias in procedure.Aliases)
+            {
+                ProcedureByAliasDictionary[alias] = procedure;
+            }
+        }
 
         /// <summary>Adding procedures is NOT SUPPORTED.</summary>
         public virtual void Add(string key, Procedure value) =>

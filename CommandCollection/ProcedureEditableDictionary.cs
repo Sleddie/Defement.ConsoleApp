@@ -25,10 +25,7 @@ namespace Defement.ConsoleApp.Command
 
         /// <summary>Adds a procedure to the dictionary.</summary>
         /// <param name="procedure">The procedure to add.</param>
-        public void Add(Procedure procedure)
-        {
-            throw new NotImplementedException();
-        }
+        public void Add(Procedure procedure) => AddProcedure(procedure);
 
         /// <summary>Adds a procedure with the specified key.</summary>
         /// <param name="key">The key to associate with the procedure.</param>
