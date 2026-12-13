@@ -32,44 +32,49 @@ namespace Defement.ConsoleApp.Command
         /// <param name="value">The procedure to add.</param>
         public override void Add(string key, Procedure value)
         {
-            throw new NotImplementedException();
+            Add(value);
+            ProcedureByAliasDictionary.Add(key, value);
         }
 
         /// <summary>Adds the specified key/value pair.</summary>
         /// <param name="item">The key/value pair to add.</param>
-        void ICollection<KeyValuePair<string, Procedure>>.Add(KeyValuePair<string, Procedure> item)
-        {
-            throw new NotImplementedException();
-        }
+        void ICollection<KeyValuePair<string, Procedure>>.Add(KeyValuePair<string, Procedure> item) =>
+            Add(item.Key, item.Value);
 
         /// <summary>Determines whether the dictionary contains the specified key/value pair.</summary>
         /// <param name="procedure">The procedure to locate.</param>
         /// <returns><c>true</c> if the dictionary contains the procedure; otherwise, <c>false</c>.</returns>
-        public bool Remove(Procedure procedure)
-        {
-            throw new NotImplementedException();
-        }
+        public bool Remove(Procedure procedure) => RemoveProcedure(procedure);
 
         /// <summary>Removes the procedure with the specified key.</summary>
         /// <param name="key">The key of the procedure to remove.</param>
         /// <returns><c>true</c> if the procedure was removed; otherwise, <c>false</c>.</returns>
-        public override bool Remove(string key)
-        {
-            throw new NotImplementedException();
-        }
+        public override bool Remove(string key) =>
+            ProcedureByAliasDictionary.Remove(key);
 
         /// <summary>Removes the specified key/value pair.</summary>
         /// <param name="item">The key/value pair to remove.</param>
         /// <returns><c>true</c> if the key/value pair was removed; otherwise, <c>false</c>.</returns>
         bool ICollection<KeyValuePair<string, Procedure>>.Remove(KeyValuePair<string, Procedure> item)
         {
-            throw new NotImplementedException();
+            if (!ProcedureByAliasDictionary.TryGetValue(item.Key, out Procedure targetProcedure))
+            {
+                return false;
+            }
+
+            if (!item.Value.Equals(targetProcedure))
+            {
+                return false;
+            }
+
+            return ProcedureByAliasDictionary.Remove(item.Key);
         }
 
         /// <summary>Clears the dictionary.</summary>
         public override void Clear()
         {
-            throw new NotImplementedException();
+            DistinctProcedureDictionary.Clear();
+            ProcedureByAliasDictionary.Clear();
         }
     }
 }

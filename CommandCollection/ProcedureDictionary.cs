@@ -166,6 +166,23 @@ namespace Defement.ConsoleApp.Command
         void ICollection<KeyValuePair<string, Procedure>>.Add(KeyValuePair<string, Procedure> item) =>
             throw new NotSupportedException("Adding procedures is not supported. The procedure dictionary is read-only.");
 
+        private protected bool RemoveProcedure(Procedure procedure)
+        {
+            if (!(procedure.Index is null))
+            {
+                DistinctProcedureDictionary.Remove(procedure.Index.Value);
+            }
+
+            bool isRemoved = ProcedureByAliasDictionary.Remove(procedure.Name);
+
+            foreach (var alias in procedure.Aliases)
+            {
+                ProcedureByAliasDictionary.Remove(alias);
+            }
+
+            return isRemoved;
+        }
+
         /// <summary>Removing procedures is NOT SUPPORTED.</summary>
         public virtual bool Remove(string key) =>
             throw new NotSupportedException("Removing procedures is not supported. The procedure dictionary is read-only.");
