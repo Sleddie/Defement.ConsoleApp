@@ -116,13 +116,31 @@ namespace Defement.ConsoleApp
         }
 
         /// <summary>Gets the short description of the procedure.</summary>
-        public string Description { get; }
+        public string Description
+        {
+            get;
+#if NET5_0_OR_GREATER
+            init;
+#endif
+        }
 
         /// <summary>Gets the full text of the procedure's manual.</summary>
-        public string Manual { get; }
+        public string Manual
+        {
+            get;
+#if NET5_0_OR_GREATER
+            init;
+#endif
+        }
 
         /// <summary>Gets a value indicating whether the procedure is hidden.</summary>
-        public bool IsHidden { get; }
+        public bool IsHidden
+        {
+            get;
+#if NET5_0_OR_GREATER
+            init;
+#endif
+        }
 
         /// <summary>Returns a string that represents the current procedure.</summary>
         /// <returns>The string that represents the current procedure.</returns>
