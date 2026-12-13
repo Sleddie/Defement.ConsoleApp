@@ -15,18 +15,31 @@ namespace Defement.ConsoleApp.Command
             ProcedureDictionary procedures,
             params string[] args)
         {
-            Console.WriteLine($"{Environment.NewLine}\tPROCEDURES REFERENCE");
-
-            if (!(standardCommands is null))
+            if (args is null || args.Length == 0)
             {
-                Console.WriteLine($"{Environment.NewLine}System procedures:");
-                standardCommands.ToString(true, showHidden: true);
+                Console.WriteLine($"{Environment.NewLine}\tPROCEDURES REFERENCE");
+
+                if (!(standardCommands is null))
+                {
+                    Console.WriteLine($"{Environment.NewLine}System procedures:");
+                    Console.WriteLine(standardCommands.ToString(true, showHidden: true));
+                }
+
+                if (!(procedures is null))
+                {
+                    Console.WriteLine($"{Environment.NewLine}App procedures:");
+                    Console.WriteLine(procedures.ToString(true, showHidden: true));
+                }
             }
-
-            if (!(procedures is null))
+            else if (args.Length == 1)
             {
-                Console.WriteLine($"{Environment.NewLine}App procedures:");
-                procedures.ToString(true, showHidden: true);
+                /// procedure.ToString(...);
+                /// procedure.Description;
+                /// procedure.Manual;
+            }
+            else
+            {
+                Console.WriteLine("Too much parameters. Help procedure can be called with one parameter or without parameters.");
             }
 
             Console.WriteLine();
@@ -45,7 +58,8 @@ namespace Defement.ConsoleApp.Command
                   "Help",
                   0,
                   (a) => Help(standardCommands, procedures, a),
-                  new[] { "?", "manual" })
+                  new[] { "?", "manual" },
+                  "Displays the console app or a specified procedure reference.")
         { }
     }
 }
