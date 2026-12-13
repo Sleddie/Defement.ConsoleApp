@@ -23,7 +23,13 @@ namespace Defement.ConsoleApp
         {
             string name = "Run";
             int index = -99;
-            string[] aliases = new[] { "start", "begin", "go", "execute" };
+            string[] aliases = new[] { "start", "begin", "go", "execute", "do" };
+            string description = "Starts the shell or executes a specified procedure.";
+            string manualText =
+@"Run - executing standard procedure.
+Without arguments it starts the console app shell.
+With arguments is intented to execute the procedure that is specified as the first argument. The rest of the arguments are the arguments of the executing procedure.
+For example 'run help run' will execute the Help-procedure, which will provide a reference for the Run-procedure.";
             return
 #if NET5_0_OR_GREATER
                 new SystemProcedure()
@@ -31,7 +37,9 @@ namespace Defement.ConsoleApp
                     Name = name,
                     Index = index,
                     Action = Run,
-                    Aliases = aliases
+                    Aliases = aliases,
+                    Description = description,
+                    Manual = manualText
                 };
 #else
                 new SystemProcedure(name, index, Run, aliases);
@@ -45,6 +53,10 @@ namespace Defement.ConsoleApp
             string name = "Exit";
             int index = -90;
             string[] aliases = new[] { "end", "quit", "stop" };
+            string description = "Stop the shell or a specified procedure.";
+            string manualText =
+@"Exit - stopping standard procedure.
+Without arguments it stops the console app shell.";
             return
 #if NET5_0_OR_GREATER
                 new SystemProcedure()
@@ -52,7 +64,9 @@ namespace Defement.ConsoleApp
                     Name = name,
                     Index = index,
                     Action = Stop,
-                    Aliases = aliases
+                    Aliases = aliases,
+                    Description = description,
+                    Manual = manualText
                 };
 #else
                 new SystemProcedure(name, index, Stop, aliases);
