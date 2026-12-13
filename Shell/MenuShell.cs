@@ -20,10 +20,10 @@ namespace Defement.ConsoleApp.Shell
         /// <inheritdoc/>
         public override void Run(string[] args)
         {
-            base.Run(args);
-
             if (args is null || args.Length == 0)
             {
+                base.Run(args);
+
                 while (IsRunning)
                 {
                     if (ToShowMenu)
@@ -35,27 +35,12 @@ namespace Defement.ConsoleApp.Shell
                     }
 
                     Console.Write($"Enter the procedure to execute (index, name or alias){Environment.NewLine}>");
-                    string input = Console.ReadLine();
-
-                    if (StandardCommands.TryGetValue(input, out var systemCommand)
-                        || int.TryParse(input, out int systemCmdIndex) && systemCmdIndex < 0
-                        && StandardCommands.TryGetValue(systemCmdIndex, out systemCommand))
-                    {
-                        systemCommand.Execute();
-                    }
-                    else if (!(Procedures is null)
-                        && (Procedures.TryGetValue(input, out var selectedProcedure)
-                        || int.TryParse(input, out int index)
-                        && Procedures.TryGetValue(index, out selectedProcedure)))
-                    {
-                        selectedProcedure.Execute();
-                    }
-                    else
-                    {
-                        ToShowMenu = true;
-                        Console.WriteLine($"The procedure '{input}' is not found.{Environment.NewLine}");
-                    }
+                    InputAndRun();
                 }
+            }
+            else
+            {
+                base.Run(args);
             }
         }
     }
