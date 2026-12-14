@@ -77,6 +77,6 @@ Without arguments it stops the console app shell.";
         /// <summary>Initializes the shell help procedure info instance.</summary>
         /// <returns>The helping procedure info instance.</returns>
         protected virtual Procedure InitializeHelpProcedure() =>
-            new HelpProcedure(StandardCommands, Procedures);
+            new HelpProcedure(this);
     }
 }

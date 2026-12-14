@@ -28,5 +28,10 @@ namespace Defement.ConsoleApp.Shell
         /// <summary>Displays the help information.</summary>
         /// <param name="args">The command execution arguments.</param>
         void Help(string[] args);
+
+        /// <summary>Gets the procedure by name, alias or index.</summary>
+        /// <param name="inputParameter">The name, alias or index of the procedure.</param>
+        /// <returns>The procedure, or null if not found.</returns>
+        Procedure GetProcedureByInput(string inputParameter);
     }
 }

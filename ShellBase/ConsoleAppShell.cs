@@ -68,7 +68,7 @@ namespace Defement.ConsoleApp.Shell
                     return;
                 }
 
-                    var procedure = GetProcedureByName(procedureName);
+                var procedure = GetProcedureByInput(procedureName);
 
                 if (procedure is null)
                 {
@@ -89,7 +89,30 @@ namespace Defement.ConsoleApp.Shell
 
         /// <inheritdoc/>
         public virtual void Help(string[] args) =>
-            HelpProcedure.Help(StandardCommands, Procedures, args);
+            HelpProcedure.Help(this, args);
+
+        /// <inheritdoc/>
+        public virtual Procedure GetProcedureByInput(string inputParameter)
+        {
+            if (StandardCommands.TryGetValue(inputParameter, out var systemCommand)
+                || int.TryParse(inputParameter, out int systemCmdIndex) && systemCmdIndex < 0
+                && StandardCommands.TryGetValue(systemCmdIndex, out systemCommand))
+            {
+                return systemCommand;
+            }
+            else if (!(Procedures is null)
+                && (Procedures.TryGetValue(inputParameter, out var selectedProcedure)
+                || int.TryParse(inputParameter, out int index)
+                && Procedures.TryGetValue(index, out selectedProcedure)))
+            {
+                return selectedProcedure;
+            }
+            else
+            {
+                Console.WriteLine($"The procedure '{inputParameter}' is not found.{Environment.NewLine}");
+                return null;
+            }
+        }
 
         /// <summary>Gets cleaned values from the input string.</summary>
         /// <param name="input">The input string.</param>
@@ -123,31 +146,6 @@ namespace Defement.ConsoleApp.Shell
             args = new string[inputParts.Length - 1];
             Array.Copy(inputParts, 1, args, 0, args.Length);
             return inputParts[0];
-        }
-
-        /// <summary>Gets the procedure by name, alias or index.</summary>
-        /// <param name="input">The name, alias or index of the procedure.</param>
-        /// <returns>The procedure, or null if not found.</returns>
-        protected virtual Procedure GetProcedureByName(string input)
-        {
-            if (StandardCommands.TryGetValue(input, out var systemCommand)
-                || int.TryParse(input, out int systemCmdIndex) && systemCmdIndex < 0
-                && StandardCommands.TryGetValue(systemCmdIndex, out systemCommand))
-            {
-                return systemCommand;
-            }
-            else if (!(Procedures is null)
-                && (Procedures.TryGetValue(input, out var selectedProcedure)
-                || int.TryParse(input, out int index)
-                && Procedures.TryGetValue(index, out selectedProcedure)))
-            {
-                return selectedProcedure;
-            }
-            else
-            {
-                Console.WriteLine($"The procedure '{input}' is not found.{Environment.NewLine}");
-                return null;
-            }
         }
     }
 }

@@ -1,5 +1,5 @@
-﻿using System;
-using System.Diagnostics.CodeAnalysis;
+﻿using Defement.ConsoleApp.Shell;
+using System;
 
 namespace Defement.ConsoleApp.Command
 {
@@ -7,35 +7,47 @@ namespace Defement.ConsoleApp.Command
     internal class HelpProcedure : SystemProcedure
     {
         /// <summary>Displays the help information for the app or the specified procedures.</summary>
-        /// <param name="standardCommands">The standard commands dictionary.</param>
-        /// <param name="procedures">The procedures dictionary.</param>
+        /// <param name="shell">The instance of <see cref="IConsoleAppShell"/> type.</param>
         /// <param name="args">The help procedure arguments.</param>
         public static void Help(
-            ProcedureDictionary standardCommands,
-            ProcedureDictionary procedures,
+            IConsoleAppShell shell,
             params string[] args)
         {
+            if (shell is null)
+            {
+                Console.WriteLine("The shell instance is not provided or null.");
+                return;
+            }
+
             if (args is null || args.Length == 0)
             {
                 Console.WriteLine($"{Environment.NewLine}\tPROCEDURES REFERENCE");
 
-                if (!(standardCommands is null))
+                if (!(shell.StandardCommands is null))
                 {
                     Console.WriteLine($"{Environment.NewLine}System procedures:");
-                    Console.WriteLine(standardCommands.ToString(true, showHidden: true));
+                    Console.WriteLine(shell.StandardCommands.ToString(true, showHidden: true));
                 }
 
-                if (!(procedures is null))
+                if (!(shell.Procedures is null))
                 {
                     Console.WriteLine($"{Environment.NewLine}App procedures:");
-                    Console.WriteLine(procedures.ToString(true, showHidden: true));
+                    Console.WriteLine(shell.Procedures.ToString(true, showHidden: true));
                 }
             }
             else if (args.Length == 1)
             {
-                /// procedure.ToString(...);
-                /// procedure.Description;
-                /// procedure.Manual;
+                Procedure targetProcedure = shell.GetProcedureByInput(args[0]);
+
+                if (targetProcedure is null)
+                {
+                    return;
+                }
+
+                Console.WriteLine($"{Environment.NewLine}\t{targetProcedure.Name.ToUpper()}");
+                Console.WriteLine($"{Environment.NewLine}{targetProcedure.ToString(true)}");
+                Console.WriteLine($"{Environment.NewLine}{targetProcedure.Description}");
+                Console.WriteLine($"{Environment.NewLine}{targetProcedure.Manual}");
             }
             else
             {
@@ -49,15 +61,14 @@ namespace Defement.ConsoleApp.Command
         /// <param name="standardCommands">The standard commands dictionary.</param>
         /// <param name="procedures">The procedures dictionary.</param>
 #if NET7_0_OR_GREATER
-        [SetsRequiredMembers]
+        [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public HelpProcedure(
-            ProcedureDictionary standardCommands,
-            ProcedureDictionary procedures)
+            IConsoleAppShell shell)
             : base(
                   "Help",
                   0,
-                  (a) => Help(standardCommands, procedures, a),
+                  (a) => Help(shell, a),
                   new[] { "?", "manual" },
                   "Displays the console app or a specified procedure reference.")
         { }
