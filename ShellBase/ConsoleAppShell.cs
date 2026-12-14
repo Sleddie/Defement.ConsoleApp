@@ -1,10 +1,9 @@
 ﻿using Defement.ConsoleApp.Command;
-using Defement.ConsoleApp.Shell;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Shell
 {
     /// <summary>Represents a default implementation of a console application shell.</summary>
     public abstract partial class ConsoleAppShell : IConsoleAppShell

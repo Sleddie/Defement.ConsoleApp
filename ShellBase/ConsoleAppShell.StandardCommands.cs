@@ -1,11 +1,12 @@
 ﻿using Defement.ConsoleApp.Command;
 using System.Collections.Generic;
 
-namespace Defement.ConsoleApp
+namespace Defement.ConsoleApp.Shell
 {
-    public abstract partial class ConsoleAppShell
+    public partial class ConsoleAppShell
     {
         /// <summary>Gets the standard commands dictionary.</summary>
+        /// <returns>Read-only wrapper for initialized procedure dictionary.</returns>
         protected virtual ProcedureDictionary InitializeStandardCommands()
         {
             var commands = new List<Procedure>()
@@ -42,7 +43,7 @@ For example 'run help run' will execute the Help-procedure, which will provide a
                     Manual = manualText
                 };
 #else
-                new SystemProcedure(name, index, Run, aliases);
+                new SystemProcedure(name, index, Run, aliases, description, manualText);
 #endif
         }
 
@@ -69,7 +70,7 @@ Without arguments it stops the console app shell.";
                     Manual = manualText
                 };
 #else
-                new SystemProcedure(name, index, Stop, aliases);
+                new SystemProcedure(name, index, Stop, aliases, description, manualText);
 #endif
         }
 
@@ -77,22 +78,5 @@ Without arguments it stops the console app shell.";
         /// <returns>The helping procedure info instance.</returns>
         protected virtual Procedure InitializeHelpProcedure() =>
             new HelpProcedure(StandardCommands, Procedures);
-        //{
-        //    string name = "Help";
-        //int index = 0;
-        //string[] aliases = new[] { "?", "manual" };
-        //    return
-//#if NET5_0_OR_GREATER
-        //        new SystemProcedure()
-        //        {
-        //            Name = name,
-        //            Index = index,
-        //            Action = Help,
-        //            Aliases = aliases
-        //        };
-//#else
-        //        new SystemProcedure(name, index, Help, aliases);
-//#endif
-        //}
     }
 }

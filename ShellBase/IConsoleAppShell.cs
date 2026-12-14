@@ -18,12 +18,15 @@ namespace Defement.ConsoleApp.Shell
         bool IsRunning { get; }
 
         /// <summary>Runs the console application shell.</summary>
+        /// <param name="args">The command execution arguments.</param>
         void Run(string[] args);
 
         /// <summary>Stops the console application shell.</summary>
+        /// <param name="args">The command execution arguments.</param>
         void Stop(string[] args);
 
         /// <summary>Displays the help information.</summary>
+        /// <param name="args">The command execution arguments.</param>
         void Help(string[] args);
     }
 }
