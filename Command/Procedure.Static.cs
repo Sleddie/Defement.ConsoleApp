@@ -41,11 +41,15 @@ namespace Defement.ConsoleApp
             return index;
         }
 
+        /// <summary>Validates a procedure action and provides a no-operation action when it is null.</summary>
+        /// <param name="action">The procedure action to validate.</param>
+        /// <returns>The supplied action, or a no-operation action when action is null.</returns>
         protected static ProcedureAction CheckedAction(ProcedureAction action)
         {
             if (action is null)
             {
-                throw new ArgumentNullException(nameof(Action), "The procedure action cannot be null.");
+                //throw new ArgumentNullException(nameof(Action), "The procedure action cannot be null.");
+                return (a) => { };
             }
 
             return action;
